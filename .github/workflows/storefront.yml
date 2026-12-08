@@ -1,0 +1,15 @@
+# This repository's README and license, kept as idiomatic/Ferry's main
+# has them: daily, or by hand.
+name: Storefront
+
+on:
+  schedule:
+    - cron: "43 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  storefront:
+    uses: idiomatic/Ferry/.github/workflows/cinematheque-storefront.yml@main

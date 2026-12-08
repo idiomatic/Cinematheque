@@ -1,0 +1,22 @@
+# Cinematheque's releases, made by idiomatic/Ferry's workflow from its
+# tags (`cinematheque-v0.2` released here as `v0.2`): daily, the newest
+# tagged and not yet released, or a version asked for by hand.
+name: Release
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release (0.2); empty for the newest tagged
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: idiomatic/Ferry/.github/workflows/cinematheque-release.yml@main
+    with:
+      version: ${{ inputs.version || '' }}
