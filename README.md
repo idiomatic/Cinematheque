@@ -4,7 +4,7 @@
 
 Cinematheque is a video library for your household. It catalogs the movies and TV shows on your own disks and NAS, and plays them on your Mac, Apple TV, iPhone, and iPad, straight from where they're kept. There's no server to run, no account, and nothing to subscribe to: your devices share the catalog directly with each other, and with the family and friends you invite.
 
-> **Status:** early, and not yet released (see [Status](#status)).
+> **Status:** early, at version 0.1 (see [Status](#status)).
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/idiomatic/Ferry/main/cinematheque/docs/screenshots/hero-light.png"><img src="https://raw.githubusercontent.com/idiomatic/Ferry/main/cinematheque/docs/screenshots/hero-dark.png" alt="The Mac app's Series shelf, the inspector on a season partway through, and in front of it, the Apple TV app's Home" width="820"></picture></p>
 
@@ -32,7 +32,7 @@ Not built (yet): metadata from outside your files, converting videos Apple's pla
 
 ## Status
 
-Early, and not yet released: its first release will be 0.1. Until then, build it yourself, and expect rough edges and changes between versions.
+Early: its first release is 0.1, the Mac app and the command-line app. Expect rough edges and changes between versions.
 
 | | State |
 | --- | --- |
@@ -58,8 +58,37 @@ Every device keeps its own copy of the catalog, and of what each person has watc
 
 ## Getting it
 
-* **Nothing is released yet.** Build the Mac, Apple TV, iPhone, and iPad apps with Xcode, and the command-line app with Zig (see [For developers](#for-developers)).
-* **Once released,** the Mac app and the command-line app (for macOS and Linux) will be on the [releases page](https://github.com/idiomatic/Cinematheque/releases), and the [guide](https://github.com/idiomatic/Ferry/blob/main/cinematheque/docs/guide.md#installing) says how to install them.
+* **The Mac app and the command-line app** (for macOS and Linux) are on the [releases page](https://github.com/idiomatic/Cinematheque/releases); the [guide](https://github.com/idiomatic/Ferry/blob/main/cinematheque/docs/guide.md#installing) says more.
+* **The Apple TV, iPhone, and iPad apps** aren't released yet: build them with Xcode (see [For developers](#for-developers)).
+
+### Opening the Mac app
+
+Releases aren't notarized yet, so macOS stops the app the first time it's opened:
+
+1. Unzip it, move Cinematheque.app to Applications, and open it.
+2. When macOS says it can't check it for malicious software, choose Done.
+3. In System Settings › Privacy & Security, under Security, choose Open Anyway beside Cinematheque, and confirm with your password.
+
+Control-click › Open no longer gets past the check since macOS 15. Or clear the download's quarantine mark in Terminal, then open it as usual:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Cinematheque.app
+```
+
+### Running the command-line app
+
+On macOS, clear the mark a browser's download leaves (a file fetched with `curl` has none):
+
+```sh
+tar -xzf cinematheque-*.tar.gz
+cd cinematheque-*/
+xattr -d com.apple.quarantine cinematheque
+./cinematheque --version
+```
+
+On Linux, it needs SQLite and Avahi's library for DNS-SD, with Avahi's daemon running: `apk add sqlite-libs avahi-compat-libdns_sd` (Alpine), `dnf install sqlite-libs avahi-compat-libdns_sd` (Fedora), or `apt install libsqlite3-0 libavahi-compat-libdnssd1` (Debian, Ubuntu).
+
+Check any download against its `.sha256` file (`shasum -a 256 -c FILE.sha256` on macOS, `sha256sum -c FILE.sha256` on Linux).
 
 ## Getting started
 
