@@ -12,8 +12,12 @@ on:
         description: The version to release (0.2); empty for the newest tagged
         default: ""
 
+# What the called workflow's jobs may use, as it can't exceed this:
+# writing the release, and attesting its files' provenance.
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
